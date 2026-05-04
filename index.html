@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WDA × PSN — Startup Scouting Assessment</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f4fa;
+      --surface-3: #e8edf5;
+      --text: #172033;
+      --muted: #5f6b82;
+      --muted-2: #7c879a;
+      --line: #d8dee9;
+      --blue-900: #102a54;
+      --blue-800: #163b73;
+      --blue-700: #23528f;
+      --blue-100: #e6effa;
+      --green: #2f7d4c;
+      --green-bg: #e7f3ec;
+      --amber: #9a6500;
+      --amber-bg: #fff3d8;
+      --red: #a94442;
+      --red-bg: #f8e7e7;
+      --gray-bg: #eef1f6;
+      --shadow: 0 16px 42px rgba(15, 35, 68, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      width: min(1440px, calc(100% - 44px));
+      margin: 0 auto;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue-800);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-title strong { display: block; font-size: 14px; }
+    .brand-title span { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a,
+    .print-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .nav a:hover,
+    .nav a.active,
+    .print-btn:hover {
+      color: var(--blue-800);
+      border-color: #a9bdd8;
+      background: var(--blue-100);
+    }
+
+    .shell {
+      width: min(1440px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 28px 0 70px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+
+    .hero-panel,
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel { padding: 34px; }
+
+    .doc-label {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      border: 1px solid #c9d9ef;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      color: var(--blue-900);
+      max-width: 920px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.58;
+      max-width: 850px;
+      margin: 18px 0 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      min-height: 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .metric.wide { grid-column: span 2; background: linear-gradient(135deg, #ffffff, #edf3fb); }
+    .metric-value { font-size: 38px; line-height: 0.95; font-weight: 800; color: var(--blue-800); letter-spacing: -0.045em; }
+    .metric-label { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .metric-note { color: var(--muted-2); font-size: 11px; margin-top: 10px; }
+
+    section { margin-top: 28px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 12px;
+    }
+
+    .kicker {
+      color: var(--blue-800);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--blue-900);
+      font-size: clamp(24px, 2.4vw, 34px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 8px 0 0;
+      font-size: 14px;
+    }
+
+    .panel { padding: 20px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .info-card strong { display: block; color: var(--blue-900); font-size: 14px; margin-bottom: 6px; }
+    .info-card span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 0;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: #aac0db;
+      background: var(--blue-100);
+      color: var(--blue-800);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+    }
+
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+
+    .startup-name { font-weight: 800; color: var(--blue-900); }
+    .small { display: block; color: var(--muted-2); font-size: 11px; margin-top: 3px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      background: var(--gray-bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .tag.high { background: var(--green-bg); color: var(--green); border-color: #b8dcc7; }
+    .tag.medium { background: var(--amber-bg); color: var(--amber); border-color: #f0d391; }
+    .tag.check { background: var(--red-bg); color: var(--red); border-color: #edc4c4; }
+    .tag.blue { background: var(--blue-100); color: var(--blue-800); border-color: #c8d8ee; }
+
+    .level {
+      display: inline-flex;
+      min-width: 78px;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .level.alto { background: var(--green-bg); color: var(--green); border-color: #b8dcc7; }
+    .level.medio { background: var(--amber-bg); color: var(--amber); border-color: #f0d391; }
+    .level.basso { background: var(--gray-bg); color: var(--muted); border-color: var(--line); }
+    .level.na { background: #f7f8fa; color: #a2a9b6; border-color: var(--line); }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .matrix-box {
+      position: relative;
+      height: 460px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(180deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)),
+        #ffffff;
+      overflow: hidden;
+    }
+
+    .matrix-title {
+      font-size: 13px;
+      color: var(--blue-900);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .quadrant-label {
+      position: absolute;
+      font-size: 12px;
+      color: #9aa4b5;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      max-width: 190px;
+      line-height: 1.25;
+    }
+    .q1 { top: 14px; right: 14px; text-align: right; }
+    .q2 { top: 14px; left: 14px; }
+    .q3 { bottom: 32px; left: 14px; }
+    .q4 { bottom: 32px; right: 14px; text-align: right; }
+
+    .axis {
+      position: absolute;
+      color: var(--muted-2);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .axis.x { left: 50%; bottom: 10px; transform: translateX(-50%); }
+    .axis.y { left: 10px; top: 50%; transform: rotate(-90deg) translateX(-50%); transform-origin: left center; }
+
+    .dot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border: 1px solid #b8c6d9;
+      box-shadow: 0 8px 20px rgba(16, 42, 84, 0.10);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 112px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .dot strong { color: var(--blue-900); display: block; line-height: 1.1; }
+    .dot span { color: var(--muted); display: block; font-size: 10px; margin-top: 3px; }
+    .dot:hover { border-color: var(--blue-700); background: var(--blue-100); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .startup-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .startup-card.hidden { display: none; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-title { font-size: 21px; color: var(--blue-900); font-weight: 800; letter-spacing: -0.025em; }
+    .card-subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+    .field-label {
+      color: var(--blue-800);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .field-text { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .field-text strong { color: var(--text); }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .phase {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .phase h3 { margin: 0; color: var(--blue-900); font-size: 18px; letter-spacing: -0.02em; }
+    .phase .horizon { color: var(--muted-2); font-size: 12px; margin-top: 3px; }
+    .phase-item { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+    .phase-item strong { display: block; color: var(--text); font-size: 13px; }
+    .phase-item span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.4; }
+
+    .footer-note {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 16px;
+      color: var(--muted-2);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1180px) {
+      .hero { grid-template-columns: 1fr; }
+      .matrix-grid, .cards-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roadmap-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner, .shell { width: min(100% - 24px, 1440px); }
+      .topbar-inner { height: auto; padding: 12px 0; flex-direction: column; align-items: flex-start; }
+      .nav { justify-content: flex-start; }
+      .hero-panel { padding: 22px; }
+      .meta-grid, .info-grid, .field-grid { grid-template-columns: 1fr; }
+      .metric.wide, .field.full { grid-column: auto; }
+      .matrix-box { height: 560px; }
+    }
+
+    @media print {
+      .topbar, .filters, .print-btn { display: none; }
+      body { background: #fff; }
+      .shell { width: 100%; padding: 0; }
+      section { break-inside: avoid; }
+      .panel, .startup-card, .metric, .hero-panel { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Torna all'inizio">
+        <div class="brand-mark">W</div>
+        <div class="brand-title">
+          <strong>WDA × PSN</strong>
+          <span>Startup Scouting Assessment</span>
+        </div>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#methodology">Metodo</a>
+        <a href="#portfolio">Quadro sinottico</a>
+        <a href="#coverage">Verticali</a>
+        <a href="#matrices">Matrici</a>
+        <a href="#cards">Schede</a>
+        <a href="#roadmap">Percorso</a>
+        <button class="print-btn" onclick="window.print()">Stampa / PDF</button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="shell" id="top">
+    <header class="hero">
+      <div class="hero-panel">
+        <div class="doc-label">Documento riservato · Aprile 2026 · PSN Innovation Hub</div>
+        <h1>Risultati attività di Startup Scouting</h1>
+        <p class="lead">
+          Sintesi degli incontri one-to-one con startup selezionate dal network WDA, valutazione preliminare delle soluzioni e ipotesi di approfondimento per possibili collaborazioni con la Pubblica Amministrazione.
+        </p>
+      </div>
+      <div class="meta-grid">
+        <div class="metric wide">
+          <div>
+            <div class="metric-value">8 startup</div>
+            <div class="metric-label">analizzate secondo una griglia omogenea di valutazione</div>
+          </div>
+          <div class="metric-note">Smart Cities · Data Intelligence · Help Desk · Ambiente · FinOps</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">5</div>
+          <div class="metric-label">verticali PSN coperti</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">10</div>
+          <div class="metric-label">criteri di lettura utilizzati</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">3</div>
+          <div class="metric-label">categorie di priorità</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">1</div>
+          <div class="metric-label">percorso di approfondimento proposto</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="methodology">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Obiettivo e metodo</div>
+          <h2>Una restituzione comparabile, non una presentazione commerciale.</h2>
+          <p class="section-desc">La dashboard distingue tra informazioni dichiarate dalle startup, interpretazione WDA, elementi da verificare e possibili next step. L'obiettivo è supportare una discussione ordinata con PSN, non promuovere indistintamente tutte le soluzioni.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="info-grid">
+          <div class="info-card"><strong>Coerenza PSN</strong><span>Aderenza ai verticali e ai bisogni ricorrenti della PA.</span></div>
+          <div class="info-card"><strong>Use case PA</strong><span>Chiarezza dell'applicazione in enti pubblici o infrastrutture pubbliche.</span></div>
+          <div class="info-card"><strong>Maturità soluzione</strong><span>Stadio prodotto, traction, disponibilità di demo, pilot o clienti.</span></div>
+          <div class="info-card"><strong>Readiness tecnica</strong><span>Integrazione, deployment, disponibilità API, dati richiesti e complessità operativa.</span></div>
+          <div class="info-card"><strong>Compliance</strong><span>GDPR, AI Act, cloud EU, procurement, accessibilità o certificazioni rilevanti.</span></div>
+          <div class="info-card"><strong>Differenziazione</strong><span>Elementi di difendibilità rispetto a competitor, software legacy e consulenza custom.</span></div>
+          <div class="info-card"><strong>Fattibilità POC</strong><span>Semplicità di attivazione, stakeholder necessari e misurabilità degli output.</span></div>
+          <div class="info-card"><strong>Punti da verificare</strong><span>Rischi tecnici, commerciali, di adozione o scalabilità da approfondire.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Quadro sinottico</div>
+          <h2>Sintesi delle soluzioni analizzate.</h2>
+          <p class="section-desc">Vista aggregata delle startup, del caso d'uso prevalente per il contesto PSN/PA e dell'ipotesi di approfondimento suggerita.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Tutte</button>
+          <button class="filter-btn" data-filter="Priorità alta">Priorità alta</button>
+          <button class="filter-btn" data-filter="Approfondimento tecnico">Approfondimento tecnico</button>
+          <button class="filter-btn" data-filter="Approfondimento mirato">Approfondimento mirato</button>
+        </div>
+        <div class="table-wrap" style="margin-top:14px">
+          <table id="portfolioTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Copertura verticali</div>
+          <h2>Mappatura rispetto ai verticali PSN.</h2>
+          <p class="section-desc">La classificazione non indica una valutazione assoluta della startup, ma il grado di pertinenza rispetto ai verticali di interesse per PSN.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table id="coverageTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrices">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Valutazione comparativa</div>
+          <h2>Due matrici per orientare la prioritizzazione.</h2>
+          <p class="section-desc">Le matrici servono a impostare la discussione con PSN. I posizionamenti sono preliminari e dovrebbero essere validati con workshop tecnici, demo e verifica dei requisiti di contesto.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="matrix-grid">
+          <div>
+            <div class="matrix-title">Matrice 1 — Rilevanza PSN × Readiness PA</div>
+            <div class="matrix-box" id="matrixReadiness">
+              <div class="quadrant-label q1">Alto potenziale operativo</div>
+              <div class="quadrant-label q2">Alto potenziale da strutturare</div>
+              <div class="quadrant-label q3">Monitoraggio</div>
+              <div class="quadrant-label q4">Opportunità tattica</div>
+              <div class="axis x">Readiness per collaborazione PA →</div>
+              <div class="axis y">Rilevanza PSN →</div>
+            </div>
+          </div>
+          <div>
+            <div class="matrix-title">Matrice 2 — Impatto atteso × Complessità POC</div>
+            <div class="matrix-box" id="matrixPoc">
+              <div class="quadrant-label q1">POC da progettare</div>
+              <div class="quadrant-label q2">Priorità POC</div>
+              <div class="quadrant-label q3">Valutazione successiva</div>
+              <div class="quadrant-label q4">Sperimentazione circoscritta</div>
+              <div class="axis x">Complessità attivazione POC →</div>
+              <div class="axis y">Impatto potenziale →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="priorities">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Priorità di approfondimento</div>
+          <h2>Proposta di classificazione operativa.</h2>
+          <p class="section-desc">Le priorità non rappresentano un ranking definitivo, ma una proposta di sequencing per gli approfondimenti successivi.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table id="priorityTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Schede standardizzate</div>
+          <h2>Valutazione preliminare per singola startup.</h2>
+          <p class="section-desc">Ogni scheda segue la stessa struttura: soluzione, use case PA, differenziazione, evidenze disponibili, punti da verificare e next step.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="filters">
+          <button class="filter-btn startup-filter active" data-filter="all">Tutte</button>
+          <button class="filter-btn startup-filter" data-filter="Smart Cities">Smart Cities</button>
+          <button class="filter-btn startup-filter" data-filter="Data Intelligence">Data Intelligence</button>
+          <button class="filter-btn startup-filter" data-filter="Help Desk">Help Desk</button>
+          <button class="filter-btn startup-filter" data-filter="Ambiente">Ambiente</button>
+          <button class="filter-btn startup-filter" data-filter="FinOps">FinOps</button>
+        </div>
+        <div class="cards-grid" id="cardsGrid" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Percorso proposto</div>
+          <h2>Ipotesi di approfondimento progressivo.</h2>
+          <p class="section-desc">Un percorso in tre fasi consente di ridurre il rischio informativo: prima demo e verifica interesse, poi definizione POC, infine valutazione di scalabilità e modello di collaborazione.</p>
+        </div>
+      </div>
+      <div class="roadmap-grid">
+        <div class="phase">
+          <h3>Fase 1 — Allineamento e demo</h3>
+          <div class="horizon">Orizzonte breve</div>
+          <div class="phase-item"><strong>Obiettivo</strong><span>Validare interesse, comprensione del caso d'uso e compatibilità preliminare con il contesto PSN.</span></div>
+          <div class="phase-item"><strong>Startup suggerite</strong><span>Act4City, Heres / ASK4PA, Surwiz, ContinualIST, iotilize.me.</span></div>
+          <div class="phase-item"><strong>Output atteso</strong><span>Selezione dei casi da trasformare in POC circoscritto.</span></div>
+        </div>
+        <div class="phase">
+          <h3>Fase 2 — Disegno POC</h3>
+          <div class="horizon">Orizzonte intermedio</div>
+          <div class="phase-item"><strong>Obiettivo</strong><span>Definire perimetro, dati/asset necessari, stakeholder, KPI, requisiti tecnici e compliance.</span></div>
+          <div class="phase-item"><strong>Startup suggerite</strong><span>FEDRO, TALPA Inspection, Civimatica e casi selezionati dalla Fase 1.</span></div>
+          <div class="phase-item"><strong>Output atteso</strong><span>Documento di scoping POC con responsabilità, tempi e metriche di valutazione.</span></div>
+        </div>
+        <div class="phase">
+          <h3>Fase 3 — Valutazione scalabilità</h3>
+          <div class="horizon">Fase successiva</div>
+          <div class="phase-item"><strong>Obiettivo</strong><span>Valutare replicabilità su enti diversi, integrazione con infrastruttura PSN e modello di adozione.</span></div>
+          <div class="phase-item"><strong>Focus</strong><span>Procurement, sicurezza, governance dei dati, integrazione e sostenibilità economica.</span></div>
+          <div class="phase-item"><strong>Output atteso</strong><span>Raccomandazione su collaborazione, estensione, monitoraggio o non prosecuzione.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span>WDA × PSN — Startup Scouting Assessment · Documento riservato</span>
+      <span>Dashboard HTML single-file · versione istituzionale</span>
+    </div>
+  </main>
+
+  <script>
+    const verticals = ["Smart Cities", "Data Intelligence", "Help Desk", "Ambiente", "FinOps"];
+
+    const startups = [
+      {
+        name: "iotilize.me",
+        vertical: "Smart Cities",
+        secondary: ["Ambiente"],
+        area: "Monitoraggio intelligente dei container per rifiuti industriali",
+        stage: "Pre-seed",
+        priority: "Approfondimento mirato",
+        solution: "Sensori IoT installabili su container industriali per monitorare posizione, livello di riempimento, stato e necessità di svuotamento.",
+        paUseCase: "Gestione ottimizzata dei rifiuti, monitoraggio centri di raccolta, riduzione ritiri non necessari e generazione di KPI ESG.",
+        differentiation: "Specializzazione sul monitoraggio volumetrico dei rifiuti industriali, installazione plug&play, sensori proprietari e modello di pricing a consumo.",
+        evidence: "Pilot e POC dichiarati con operatori nazionali; metriche riportate su riduzione costi logistici e ritiri non necessari.",
+        risks: "Da verificare replicabilità su municipalizzate diverse, integrazione con gestionali esistenti e sostenibilità operativa su larga scala.",
+        next: "Demo piattaforma e visita a installazione con sensori reali; valutazione di un POC su centro di raccolta o municipalizzata.",
+        maturity: "Media-alta",
+        psnRelevance: "Alta",
+        pocFeasibility: "Media-alta",
+        complexity: "Medio-bassa",
+        xReadiness: 72, yReadiness: 72, xComplexity: 38, yImpact: 72
+      },
+      {
+        name: "FEDRO",
+        vertical: "Data Intelligence",
+        secondary: ["FinOps"],
+        area: "Data Quality e Smart Data Integration per la PA italiana",
+        stage: "Pre-seed / MVP atteso 2026",
+        priority: "Approfondimento tecnico",
+        solution: "Layer di qualità e integrazione dati che normalizza, deduplica e rende interoperabili fonti frammentate come PDF, Excel, database e gestionali.",
+        paUseCase: "Armonizzazione di dataset pubblici, costruzione di ontologie, preparazione dei dati per analytics, AI e interoperabilità tra sistemi legacy.",
+        differentiation: "Focus specifico sulla PA italiana, approccio non sostitutivo dei sistemi esistenti, explainable AI e controllo umano sulle eccezioni.",
+        evidence: "Esperienza del team su progetti AI per PA; MVP in sviluppo e casi d'uso dichiarati su comuni italiani.",
+        risks: "Readiness ancora early; da verificare performance su dataset reali, pricing, deployment e capacità di scalare oltre il co-design.",
+        next: "Workshop tecnico e demo prototipo su dataset reale; definizione di POC circoscritto su flusso dati frammentato.",
+        maturity: "Da verificare",
+        psnRelevance: "Alta",
+        pocFeasibility: "Media",
+        complexity: "Medio-alta",
+        xReadiness: 40, yReadiness: 86, xComplexity: 72, yImpact: 84
+      },
+      {
+        name: "TALPA Inspection",
+        vertical: "Ambiente",
+        secondary: ["Smart Cities"],
+        area: "Ispezione corrosione infrastrutture con drone",
+        stage: "Pre-seed / ispezioni pagate",
+        priority: "Approfondimento tecnico",
+        solution: "Sistema drone-based con sensore brevettato per rilevare corrosione interna in infrastrutture in cemento armato e generare digital twin ispezionabili.",
+        paUseCase: "Monitoraggio ponti, viadotti, dighe e infrastrutture critiche; supporto alla manutenzione preventiva e alla prioritizzazione degli interventi.",
+        differentiation: "Tecnologia contactless brevettata, velocità di ispezione elevata, dati oggettivi e confrontabili nel tempo, riduzione di ponteggi e chiusure.",
+        evidence: "Ispezioni pagate, LOI e validazione con enti e operatori infrastrutturali dichiarati; brevetti e standard tecnico di riferimento.",
+        risks: "POC dipendente da asset fisico, autorizzazioni, stakeholder infrastrutturali e validazione tecnica sul campo in contesto italiano.",
+        next: "Demo tecnica e selezione di un asset infrastrutturale per POC con partner pubblico o gestore infrastrutturale.",
+        maturity: "Media-alta",
+        psnRelevance: "Alta",
+        pocFeasibility: "Media-bassa",
+        complexity: "Alta",
+        xReadiness: 58, yReadiness: 82, xComplexity: 88, yImpact: 88
+      },
+      {
+        name: "Surwiz",
+        vertical: "Data Intelligence",
+        secondary: ["Help Desk", "FinOps"],
+        area: "Analisi feedback non strutturati e piani d'azione con AI generativa",
+        stage: "Post-accelerazione",
+        priority: "Priorità alta",
+        solution: "Piattaforma che analizza risposte aperte, survey e feedback non strutturati per trasformarli in priorità e piani d'azione operativi.",
+        paUseCase: "Analisi feedback cittadini, consultazioni pubbliche, survey su servizi digitali e supporto alla definizione di azioni migliorative.",
+        differentiation: "Output orientato all'azione e non solo alla visualizzazione; configurazione rapida via prompt e posizionamento più accessibile delle piattaforme enterprise CX.",
+        evidence: "Clienti e validazione di mercato dichiarati; architettura cloud EU e uso di AI generativa in perimetro compliant.",
+        risks: "Da verificare robustezza su dataset PA complessi, qualità delle raccomandazioni e adattabilità a domini istituzionali diversi.",
+        next: "Demo live su dataset reale e POC su survey cittadini o feedback di servizi pubblici digitali.",
+        maturity: "Media-alta",
+        psnRelevance: "Alta",
+        pocFeasibility: "Alta",
+        complexity: "Bassa",
+        xReadiness: 78, yReadiness: 76, xComplexity: 24, yImpact: 72
+      },
+      {
+        name: "Act4City",
+        vertical: "Help Desk",
+        secondary: ["Smart Cities", "Data Intelligence"],
+        area: "Assistente AI multicanale per servizi comunali",
+        stage: "Early stage / Seed",
+        priority: "Priorità alta",
+        solution: "Assistente AI per rispondere alle domande dei cittadini su servizi comunali attraverso WhatsApp, Telegram, telefono e web.",
+        paUseCase: "Supporto informativo 24/7, gestione FAQ, riduzione carico front-office, analytics sulle richieste e identificazione delle lacune informative.",
+        differentiation: "Focus nativo sui processi comunali, aggiornamento quotidiano da fonti dell'ente e canali ad alta accessibilità per il cittadino.",
+        evidence: "Pipeline commerciale su comuni e conversioni demo/proposta dichiarate; POC comunale indicato nel materiale di scouting.",
+        risks: "Da verificare qualità delle risposte su basi informative eterogenee, gestione escalation e integrazione con sistemi comunali.",
+        next: "Demo live su comune reale e definizione di POC su 3–5 comuni pilota.",
+        maturity: "Media-alta",
+        psnRelevance: "Alta",
+        pocFeasibility: "Alta",
+        complexity: "Bassa",
+        xReadiness: 86, yReadiness: 88, xComplexity: 26, yImpact: 84
+      },
+      {
+        name: "Heres / ASK4PA",
+        vertical: "Help Desk",
+        secondary: ["Data Intelligence"],
+        area: "Piattaforma agentica modulare per la PA italiana",
+        stage: "Early Growth / GTM",
+        priority: "Priorità alta",
+        solution: "Piattaforma multi-agente per orientamento ai servizi, ticketing, comunicazioni interne, voice agent e knowledge base PA.",
+        paUseCase: "Automazione richieste cittadini, smistamento ticket, supporto sportelli fisici/digitali e potenziale estensione a processi verticali come sanità.",
+        differentiation: "Architettura modulare multi-agente, model-agnostic, flussi portabili, zero lock-in e disponibilità su MePA.",
+        evidence: "Soluzione più vicina a deployment operativo; compliance dichiarata su GDPR, AI Act, accessibilità e cloud EU.",
+        risks: "Da verificare effort di configurazione, ownership dei flussi da parte dell'ente e qualità dei processi custom.",
+        next: "Demo tecnica approfondita e workshop PSN sui moduli prioritari e sul possibile deployment in ambiente security-compliant.",
+        maturity: "Media-alta",
+        psnRelevance: "Alta",
+        pocFeasibility: "Media-alta",
+        complexity: "Media",
+        xReadiness: 80, yReadiness: 86, xComplexity: 48, yImpact: 84
+      },
+      {
+        name: "Civimatica",
+        vertical: "Smart Cities",
+        secondary: ["Ambiente", "Data Intelligence"],
+        area: "Digital twin urbano con edge AI per traffico e mobilità",
+        stage: "Pre-seed",
+        priority: "Approfondimento tecnico",
+        solution: "Dispositivi edge AI installabili su mezzi, semafori o punti urbani per raccogliere metadati di mobilità e alimentare un digital twin cittadino.",
+        paUseCase: "Ottimizzazione semafori, parcheggi, trasporto pubblico, simulazioni urbanistiche e gestione di anomalie urbane.",
+        differentiation: "Elaborazione on-device privacy-first, dati di contesto oltre il solo GPS, modello Device-as-a-Service e riuso dell'infrastruttura esistente dove possibile.",
+        evidence: "Pilot dichiarato in fase di firma e device fisico presentabile; obiettivi di impatto su traffico ed emissioni da validare in campo.",
+        risks: "Richiede installazioni fisiche, definizione area pilota, governance dati, KPI chiari e verifica della qualità dei modelli in ambiente reale.",
+        next: "Demo digital twin e definizione di un pilot urbano circoscritto con area, stakeholder, KPI e assessment privacy.",
+        maturity: "Media",
+        psnRelevance: "Alta",
+        pocFeasibility: "Media",
+        complexity: "Medio-alta",
+        xReadiness: 54, yReadiness: 80, xComplexity: 74, yImpact: 82
+      },
+      {
+        name: "ContinualIST",
+        vertical: "FinOps",
+        secondary: ["Data Intelligence", "Ambiente"],
+        area: "Foundation model per forecasting di serie temporali",
+        stage: "Early stage",
+        priority: "Priorità alta",
+        solution: "Credence è un modello di forecasting zero-shot per dati temporali, utilizzabile senza training specifico o lungo storico dati.",
+        paUseCase: "Previsione spesa, consumi energetici, domanda servizi, anomalie di budget e capacity planning per servizi digitali pubblici.",
+        differentiation: "Zero-shot, riduzione del training cost, validazione scientifica indipendente, integrazione via API/SDK e compatibilità con workflow agentici.",
+        evidence: "Finanziamenti e validazioni dichiarate da CDP, EIC e benchmark internazionale; partnership accademica e paper scientifico indicati.",
+        risks: "Da tradurre in casi PSN specifici e validare su dataset PA reali contro baseline tradizionali.",
+        next: "Workshop FinOps e demo su dataset pubblico o dataset pilota relativo a spesa, energia o domanda servizi.",
+        maturity: "Media-alta",
+        psnRelevance: "Alta",
+        pocFeasibility: "Media-alta",
+        complexity: "Media",
+        xReadiness: 76, yReadiness: 82, xComplexity: 50, yImpact: 86
+      }
+    ];
+
+    function levelClass(value) {
+      if (!value || value === "—") return "na";
+      if (value === "Alto" || value === "Alta") return "alto";
+      if (value === "Medio" || value === "Media") return "medio";
+      if (value.includes("Bassa") || value.includes("bassa")) return "basso";
+      return "medio";
+    }
+
+    function priorityClass(priority) {
+      if (priority === "Priorità alta") return "high";
+      if (priority === "Approfondimento tecnico") return "medium";
+      return "blue";
+    }
+
+    function relevance(s, v) {
+      if (s.vertical === v) return "Alto";
+      if (s.secondary.includes(v)) return "Medio";
+      return "—";
+    }
+
+    function renderPortfolio(filter = "all") {
+      const rows = startups.filter(s => filter === "all" || s.priority === filter).map(s => `
+        <tr>
+          <td><span class="startup-name">${s.name}</span><span class="small">${s.stage}</span></td>
+          <td><span class="tag blue">${s.vertical}</span></td>
+          <td>${s.area}</td>
+          <td>${s.paUseCase}</td>
+          <td><span class="tag ${priorityClass(s.priority)}">${s.priority}</span></td>
+          <td>${s.next}</td>
+        </tr>
+      `).join("");
+      document.getElementById("portfolioTable").innerHTML = `
+        <thead><tr><th>Startup</th><th>Verticale principale</th><th>Soluzione</th><th>Use case PA / PSN</th><th>Priorità</th><th>Next step suggerito</th></tr></thead>
+        <tbody>${rows}</tbody>
+      `;
+    }
+
+    function renderCoverage() {
+      document.getElementById("coverageTable").innerHTML = `
+        <thead><tr><th>Startup</th>${verticals.map(v => `<th>${v}</th>`).join("")}<th>Lettura sintetica</th></tr></thead>
+        <tbody>
+          ${startups.map(s => `
+            <tr>
+              <td><span class="startup-name">${s.name}</span><span class="small">${s.area}</span></td>
+              ${verticals.map(v => `<td><span class="level ${levelClass(relevance(s, v))}">${relevance(s, v)}</span></td>`).join("")}
+              <td>${s.solution}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+    }
+
+    function renderMatrices() {
+      const m1 = document.getElementById("matrixReadiness");
+      const m2 = document.getElementById("matrixPoc");
+      startups.forEach(s => {
+        const dot1 = document.createElement("div");
+        dot1.className = "dot";
+        dot1.style.left = `${s.xReadiness}%`;
+        dot1.style.top = `${100 - s.yReadiness}%`;
+        dot1.innerHTML = `<strong>${s.name}</strong><span>${s.vertical}</span>`;
+        dot1.title = `${s.name}: ${s.priority}`;
+        m1.appendChild(dot1);
+
+        const dot2 = document.createElement("div");
+        dot2.className = "dot";
+        dot2.style.left = `${s.xComplexity}%`;
+        dot2.style.top = `${100 - s.yImpact}%`;
+        dot2.innerHTML = `<strong>${s.name}</strong><span>${s.complexity}</span>`;
+        dot2.title = `${s.name}: ${s.next}`;
+        m2.appendChild(dot2);
+      });
+    }
+
+    function renderPriorities() {
+      const groups = [
+        ["Priorità alta", "Soluzioni con use case PA chiaro, buona maturità e POC relativamente attivabile."],
+        ["Approfondimento tecnico", "Soluzioni ad alto potenziale ma con maggiore necessità di scoping tecnico, dati, asset o stakeholder."],
+        ["Approfondimento mirato", "Soluzioni con caso d'uso specifico e misurabile, da verificare su contesto applicativo selezionato."]
+      ];
+      document.getElementById("priorityTable").innerHTML = `
+        <thead><tr><th>Categoria</th><th>Startup</th><th>Motivazione</th><th>Tipo di approfondimento</th></tr></thead>
+        <tbody>
+          ${groups.map(([cat, desc]) => {
+            const names = startups.filter(s => s.priority === cat).map(s => s.name).join(", ");
+            const nexts = startups.filter(s => s.priority === cat).map(s => s.next).join(" | ");
+            return `<tr><td><span class="tag ${priorityClass(cat)}">${cat}</span></td><td><strong>${names}</strong></td><td>${desc}</td><td>${nexts}</td></tr>`;
+          }).join("")}
+        </tbody>
+      `;
+    }
+
+    function renderCards(filter = "all") {
+      document.getElementById("cardsGrid").innerHTML = startups.map(s => {
+        const visible = filter === "all" || s.vertical === filter || s.secondary.includes(filter);
+        return `
+          <article class="startup-card ${visible ? "" : "hidden"}">
+            <div class="card-head">
+              <div>
+                <div class="card-title">${s.name}</div>
+                <div class="card-subtitle">${s.area}</div>
+              </div>
+              <span class="tag ${priorityClass(s.priority)}">${s.priority}</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Soluzione</div>
+                <div class="field-text">${s.solution}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Use case PA / PSN</div>
+                <div class="field-text">${s.paUseCase}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Differenziazione competitiva</div>
+                <div class="field-text">${s.differentiation}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Evidenze disponibili</div>
+                <div class="field-text">${s.evidence}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Punti da verificare</div>
+                <div class="field-text">${s.risks}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Next step suggerito</div>
+                <div class="field-text"><strong>${s.next}</strong></div>
+              </div>
+              <div class="field full">
+                <div class="field-label">Lettura sintetica</div>
+                <div class="field-text">
+                  <span class="level ${levelClass(s.psnRelevance)}">Rilevanza PSN: ${s.psnRelevance}</span>
+                  <span class="level ${levelClass(s.maturity)}" style="margin-left:6px">Maturità: ${s.maturity}</span>
+                  <span class="level ${levelClass(s.pocFeasibility)}" style="margin-left:6px">Fattibilità POC: ${s.pocFeasibility}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setupFilters() {
+      document.querySelectorAll('#portfolio .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#portfolio .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPortfolio(btn.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll('.startup-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.startup-filter').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCards(btn.dataset.filter);
+        });
+      });
+    }
+
+    function setupNav() {
+      const links = Array.from(document.querySelectorAll('.nav a'));
+      const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: '-38% 0px -58% 0px', threshold: 0.01 });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    renderPortfolio();
+    renderCoverage();
+    renderMatrices();
+    renderPriorities();
+    renderCards();
+    setupFilters();
+    setupNav();
+  </script>
+</body>
+</html>
